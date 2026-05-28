@@ -1,0 +1,26 @@
+# Acceder a la consola de PostgreSQL
+sudo -u postgres psql          # Linux / macOS
+# En Windows: abrir pgAdmin o usar la consola psql desde el menú de inicio
+
+# Dentro de la consola psql
+CREATE USER hotel_user WITH PASSWORD 'hotel_pass';
+CREATE DATABASE hotel_db OWNER hotel_user;
+GRANT ALL PRIVILEGES ON DATABASE hotel_db TO hotel_user;
+\q
+
+
+uv add django djangorestframework djangorestframework-simplejwt django-filter django-cors-headers  psycopg2-binary python-decouple
+
+
+
+New-Item -ItemType Directory -Force hotel\models, hotel\serializers, hotel\views, hotel\tests
+
+$files = @(
+    "hotel\models\__init__.py",
+    "hotel\serializers\__init__.py",
+    "hotel\views\__init__.py",
+    "hotel\tests\__init__.py",
+    "hotel\filters.py",
+    "hotel\permissions.py"
+)
+$files | ForEach-Object { New-Item -ItemType File -Force $_ }
